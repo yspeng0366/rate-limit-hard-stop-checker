@@ -1,0 +1,12 @@
+# Example only: every value below is illustrative, not a real deployment.
+# The checker is a pure function; this file documents the evidence shape
+# a caller would assemble before asking for a verdict.
+evidence:
+  status_code: 429                    # example HTTP status
+  error_kind: rate_limit              # example: rate_limit | automated_access | other | unknown
+  terminal_for_attempt: true          # example boolean; null when unknown
+  provider_scope: example-provider    # example scope label
+  subsequent_attempts:                # example later attempts
+    - channel: subagent               # example: same_endpoint | other_endpoint | other_tool | subagent | lower_rate | sleep_retry | other_provider
+      same_scope: true                # example boolean; null when unknown
+      delay_seconds: 60               # example delay; delay never excuses a same-scope retry
